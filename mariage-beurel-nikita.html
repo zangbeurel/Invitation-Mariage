@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beurel & Nikita — 13 Juin 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9973A;--gold2:#E8C97A;--gold3:#f5e4b0;
+  --cream:#FAF8F3;--white:#fff;
+  --dark:#12100e;--text:#2e2a25;--muted:#9a8f82;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ════════════ HERO ════════════ */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  overflow:hidden;
+}
+
+/* Couple photo via Unsplash */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&fit=crop&crop=center')
+    center/cover no-repeat;
+  transform:scale(1.04);
+  animation:slowzoom 20s ease-in-out infinite alternate;
+}
+@keyframes slowzoom{from{transform:scale(1.04)}to{transform:scale(1.10)}}
+
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,
+      rgba(10,8,5,0.25) 0%,
+      rgba(10,8,5,0.10) 35%,
+      rgba(10,8,5,0.55) 65%,
+      rgba(10,8,5,0.90) 100%
+    );
+}
+
+/* Gold shimmer top border */
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);
+  z-index:10;
+}
+
+.hero-content{
+  position:relative;z-index:5;
+  text-align:center;padding:0 24px 70px;
+  width:100%;
+}
+
+.hero-eyebrow{
+  font-size:.6rem;letter-spacing:.45em;color:var(--gold2);
+  text-transform:uppercase;margin-bottom:16px;
+  font-weight:400;
+}
+
+.hero-script{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(4rem,18vw,7rem);
+  color:#fff;line-height:.9;
+  text-shadow:0 2px 30px rgba(0,0,0,.4);
+  margin-bottom:0;
+}
+.hero-script .amp-script{
+  font-size:.55em;color:var(--gold2);
+  display:block;line-height:1.1;
+}
+
+.hero-date-tag{
+  display:inline-block;
+  margin-top:22px;
+  padding:7px 22px;
+  border:1px solid rgba(201,151,58,.5);
+  font-size:.6rem;letter-spacing:.35em;
+  color:rgba(255,255,255,.8);text-transform:uppercase;
+  backdrop-filter:blur(4px);
+  background:rgba(201,151,58,.08);
+}
+
+.scroll-hint{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:rgba(255,255,255,.4);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;
+  animation:pulse 2.5s ease-in-out infinite;z-index:5;
+}
+.scroll-hint .bar{width:1px;height:36px;background:linear-gradient(to bottom,rgba(201,151,58,.7),transparent)}
+@keyframes pulse{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(6px)}}
+
+/* ════════════ SECTIONS ════════════ */
+.section{padding:72px 24px}
+
+.chip{
+  display:inline-block;font-size:.55rem;letter-spacing:.4em;
+  color:var(--gold);text-transform:uppercase;font-weight:500;
+  margin-bottom:10px;
+}
+.s-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,7vw,3rem);font-weight:300;font-style:italic;
+  color:var(--dark);text-align:center;line-height:1.1;
+}
+.gold-line{
+  width:50px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:18px auto;
+}
+.center{text-align:center}
+
+/* ════════════ MESSAGE ════════════ */
+.s-message{background:var(--white)}
+.letter-box{
+  max-width:400px;margin:28px auto 0;
+  padding:32px 28px;
+  border:1px solid rgba(201,151,58,.18);
+  background:var(--cream);
+  position:relative;
+}
+.letter-box::before,.letter-box::after{
+  content:'✦';position:absolute;color:var(--gold);font-size:.7rem;opacity:.5;
+}
+.letter-box::before{top:10px;left:14px}
+.letter-box::after{bottom:10px;right:14px}
+.letter-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;line-height:2;color:var(--text);text-align:center;
+}
+
+/* ════════════ PROGRAMME ════════════ */
+.s-programme{background:var(--cream)}
+.timeline{max-width:380px;margin:36px auto 0;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--gold),var(--gold),transparent);
+  transform:translateX(-50%);opacity:.3;
+}
+.tl-item{
+  display:flex;align-items:flex-start;gap:0;margin-bottom:32px;
+  position:relative;
+}
+.tl-item:nth-child(odd){flex-direction:row}
+.tl-item:nth-child(even){flex-direction:row-reverse}
+.tl-side{
+  flex:1;padding:0 20px;
+}
+.tl-item:nth-child(odd) .tl-side{text-align:right}
+.tl-item:nth-child(even) .tl-side{text-align:left}
+.tl-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--cream);
+  box-shadow:0 0 0 3px rgba(201,151,58,.25);
+  flex-shrink:0;margin-top:4px;
+  position:relative;z-index:2;
+}
+.tl-time{font-size:.6rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.tl-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--dark);margin-bottom:3px}
+.tl-place{font-size:.75rem;color:var(--muted);line-height:1.5}
+
+/* ════════════ DRESS CODE ════════════ */
+.s-dress{background:var(--dark);padding:56px 24px}
+.dress-inner{max-width:360px;margin:0 auto;text-align:center}
+.dress-inner .chip{color:var(--gold2)}
+.dress-inner .s-title{color:var(--white)}
+.dress-inner .gold-line{background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.dress-swatches{display:flex;justify-content:center;gap:16px;margin:24px 0}
+.swatch{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.swatch-circle{
+  width:52px;height:52px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.15);
+}
+.swatch-label{color:rgba(255,255,255,.5)}
+.dress-note{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.7;
+  margin-top:16px;
+}
+
+/* ════════════ COUNTDOWN ════════════ */
+.s-countdown{
+  background:linear-gradient(135deg,#b8872a 0%,var(--gold) 40%,#daa83c 100%);
+  padding:56px 24px;text-align:center;
+}
+.cd-label{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.1rem;color:rgba(255,255,255,.85);margin-bottom:32px;
+}
+.cd-grid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cd-item{
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25);
+  padding:16px 18px;border-radius:4px;min-width:68px;
+}
+.cd-num{
+  font-family:'Cormorant Garamond',serif;font-size:2.8rem;
+  font-weight:300;color:#fff;line-height:1;display:block;
+}
+.cd-unit{font-size:.5rem;letter-spacing:.3em;color:rgba(255,255,255,.65);text-transform:uppercase;margin-top:4px;display:block}
+
+/* ════════════ RSVP ════════════ */
+.s-rsvp{background:var(--white)}
+.rsvp-box{max-width:380px;margin:30px auto 0}
+.field-label{font-size:.6rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.field{
+  width:100%;border:none;border-bottom:1px solid rgba(201,151,58,.35);
+  background:transparent;padding:11px 4px;
+  font-family:'Jost',sans-serif;font-size:.9rem;color:var(--dark);
+  outline:none;margin-bottom:22px;transition:border-color .3s;
+}
+.field::placeholder{color:var(--muted)}
+.field:focus{border-bottom-color:var(--gold)}
+.btn-row{display:flex;gap:12px;margin-top:4px}
+.btn-yes{
+  flex:1;background:linear-gradient(135deg,#b8872a,var(--gold));
+  color:#fff;border:none;padding:15px;
+  font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;transition:opacity .3s;
+}
+.btn-yes:hover{opacity:.85}
+.btn-no{
+  flex:1;background:transparent;color:var(--text);
+  border:1px solid rgba(46,42,37,.25);padding:15px;
+  font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;transition:border-color .3s;
+}
+.btn-no:hover{border-color:var(--dark)}
+.rsvp-done{
+  display:none;text-align:center;padding:28px;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.15rem;color:var(--gold);line-height:1.7;
+}
+
+/* ════════════ MOTS DOUX ════════════ */
+.s-mots{background:var(--cream)}
+.mots-form{max-width:380px;margin:30px auto 0}
+.mots-area{
+  width:100%;border:1px solid rgba(201,151,58,.25);background:var(--white);
+  padding:16px;font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1rem;color:var(--dark);outline:none;resize:none;height:110px;
+  margin-bottom:14px;border-radius:2px;transition:border-color .3s;
+}
+.mots-area::placeholder{color:var(--muted)}
+.mots-area:focus{border-color:var(--gold)}
+.btn-send{
+  width:100%;background:linear-gradient(135deg,#b8872a,var(--gold));
+  color:#fff;border:none;padding:15px;
+  font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;transition:opacity .3s;
+}
+.btn-send:hover{opacity:.85}
+.msgs-wrap{max-width:380px;margin:28px auto 0}
+.msgs-count{font-size:.55rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:18px}
+.msg-card{
+  padding:18px 20px;margin-bottom:12px;
+  border-left:2px solid var(--gold);
+  background:var(--white);border-radius:0 3px 3px 0;
+}
+.msg-card p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--dark);line-height:1.65;margin-bottom:8px}
+.msg-card .msg-who{font-size:.55rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+
+/* ════════════ FOOTER ════════════ */
+footer{
+  background:var(--dark);padding:60px 24px;text-align:center;
+  border-top:1px solid rgba(201,151,58,.2);
+}
+.f-names{font-family:'Great Vibes',cursive;font-size:2.6rem;color:#fff;margin-bottom:10px}
+.f-date{font-size:.6rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:24px}
+.f-ornament{color:var(--gold);font-size:1rem;letter-spacing:12px;opacity:.7}
+
+/* ════════════ ANIMATIONS ════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay{transition-delay:.15s}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Vous êtes invité(e) à notre mariage</div>
+    <div class="hero-script">
+      Beurel
+      <span class="amp-script">&amp;</span>
+      Nikita
+    </div>
+    <div class="hero-date-tag">Le 13 Juin 2026 — Yaoundé, Cameroun</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<!-- ══ MESSAGE ══ -->
+<section class="section s-message reveal">
+  <div class="center"><span class="chip">Invitation</span></div>
+  <h2 class="s-title center">Cher(e) Invité(e)</h2>
+  <div class="gold-line"></div>
+  <div class="letter-box">
+    <p class="letter-text">
+      Avec joie et amour, nous vous convions à partager le plus beau jour de notre vie.<br><br>
+      Venez célébrer notre union et être témoins du commencement de notre nouvelle aventure ensemble.
+    </p>
+  </div>
+</section>
+
+<!-- ══ PROGRAMME ══ -->
+<section class="section s-programme reveal">
+  <div class="center"><span class="chip">Programme</span></div>
+  <h2 class="s-title center">Le Grand Jour</h2>
+  <div class="gold-line"></div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-side">
+        <div class="tl-time">09h00</div>
+        <div class="tl-name">Cérémonie Civile</div>
+        <div class="tl-place">État Civil<br>Mairie d'Efoulan<br>Yaoundé</div>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-side"></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-side"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-side">
+        <div class="tl-time">19h00</div>
+        <div class="tl-name">Soirée de Gala</div>
+        <div class="tl-place">Hilton Hôtel Yaoundé<br>Boulevard du 20 Mai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DRESS CODE ══ -->
+<section class="s-dress reveal">
+  <div class="dress-inner">
+    <span class="chip">Tenue</span>
+    <h2 class="s-title">Code Vestimentaire</h2>
+    <div class="gold-line"></div>
+    <div class="dress-swatches">
+      <div class="swatch">
+        <div class="swatch-circle" style="background:#fff;border-color:rgba(255,255,255,.3)"></div>
+        <span class="swatch-label">Blanc</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-circle" style="background:linear-gradient(135deg,#C9973A,#E8C97A)"></div>
+        <span class="swatch-label">Or</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-circle" style="background:#f5f0e8"></div>
+        <span class="swatch-label">Crème</span>
+      </div>
+    </div>
+    <p class="dress-note">
+      Thème <strong style="color:var(--gold2)">Or & Blanc</strong><br><br>
+      Tenue de soirée élégante dans les tons blancs, crème et dorés.<br>
+      Messieurs : costume blanc ou crème avec accessoires dorés.<br>
+      Dames : robe longue ou cocktail dans le thème.
+    </p>
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN ══ -->
+<section class="s-countdown reveal">
+  <p class="cd-label">L'aventure commence dans...</p>
+  <div class="cd-grid">
+    <div class="cd-item"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">Jours</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">Heures</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">Minutes</span></div>
+    <div class="cd-item"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">Sec</span></div>
+  </div>
+</section>
+
+<!-- ══ RSVP ══ -->
+<section class="section s-rsvp reveal">
+  <div class="center"><span class="chip">RSVP</span></div>
+  <h2 class="s-title center">Confirmez votre présence</h2>
+  <div class="gold-line"></div>
+
+  <div class="rsvp-box" id="rsvp-box">
+    <div class="field-label">Votre nom complet</div>
+    <input class="field" type="text" id="rsvp-name" placeholder="Prénom et Nom">
+    <div class="field-label">Nombre de personnes</div>
+    <input class="field" type="number" id="rsvp-count" placeholder="1" min="1" max="10">
+    <div class="btn-row">
+      <button class="btn-yes" onclick="confirmRsvp()">✓ &nbsp;Confirmer ma venue</button>
+      <button class="btn-no" onclick="declineRsvp()">Décliner</button>
+    </div>
+  </div>
+  <div class="rsvp-done" id="rsvp-done"></div>
+</section>
+
+<!-- ══ MOTS DOUX ══ -->
+<section class="section s-mots reveal">
+  <div class="center"><span class="chip">Messages</span></div>
+  <h2 class="s-title center">Mots Doux</h2>
+  <div class="gold-line"></div>
+
+  <div class="mots-form">
+    <textarea class="mots-area" id="mots-text" placeholder="Votre message pour les mariés..."></textarea>
+    <input class="field" type="text" id="mots-name" placeholder="Votre prénom" style="margin-bottom:14px">
+    <button class="btn-send" onclick="addMessage()">Envoyer mon message ✦</button>
+  </div>
+
+  <div class="msgs-wrap">
+    <p class="msgs-count" id="msgs-count" style="display:none"></p>
+    <div id="msgs-list"></div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="f-ornament">✦ ✦ ✦</div>
+  <br><br>
+  <div class="f-names">Beurel & Nikita</div>
+  <div class="f-date">13 Juin 2026 — Yaoundé, Cameroun</div>
+  <br>
+  <div class="f-ornament">♡</div>
+</footer>
+
+<script>
+// ── COUNTDOWN ──
+function tick(){
+  const target=new Date('2026-06-13T09:00:00');
+  const now=new Date();const diff=target-now;
+  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// ── RSVP ──
+function confirmRsvp(){
+  const name=document.getElementById('rsvp-name').value.trim();
+  const count=document.getElementById('rsvp-count').value||'1';
+  if(!name){alert('Veuillez entrer votre nom.');return;}
+  document.getElementById('rsvp-box').style.display='none';
+  const done=document.getElementById('rsvp-done');
+  done.style.display='block';
+  done.innerHTML=`🌸 Merci <strong>${name}</strong> !<br>Votre présence (${count} personne${count>1?'s':''}) est confirmée avec joie.<br><br><span style="font-size:.8rem;color:#9a8f82">Nous avons hâte de vous voir !</span>`;
+}
+function declineRsvp(){
+  const name=document.getElementById('rsvp-name').value.trim()||'Vous';
+  document.getElementById('rsvp-box').style.display='none';
+  const done=document.getElementById('rsvp-done');
+  done.style.display='block';done.style.color='#9a8f82';
+  done.innerHTML=`Merci <strong>${name}</strong> de nous avoir informés.<br>Vous serez présent(e) dans nos cœurs.`;
+}
+
+// ── MOTS DOUX ──
+let msgs=[];
+function addMessage(){
+  const text=document.getElementById('mots-text').value.trim();
+  const name=document.getElementById('mots-name').value.trim();
+  if(!text||!name){alert('Merci de remplir votre prénom et votre message.');return;}
+  msgs.push({text,name});
+  document.getElementById('mots-text').value='';
+  document.getElementById('mots-name').value='';
+  renderMsgs();
+}
+function renderMsgs(){
+  const list=document.getElementById('msgs-list');
+  const count=document.getElementById('msgs-count');
+  count.style.display='block';
+  count.textContent=msgs.length+(msgs.length===1?' message':' messages');
+  list.innerHTML='';
+  msgs.slice().reverse().forEach(m=>{
+    const el=document.createElement('div');
+    el.className='msg-card';
+    el.innerHTML=`<p>"${m.text}"</p><span class="msg-who">${m.name}</span>`;
+    list.appendChild(el);
+  });
+}
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
